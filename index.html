@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfolio personal Wahyu Saofi, lulusan TI yang tertarik pada web development, aplikasi mobile, UI/UX, dan Internet of Things.">
-  <meta name="theme-color" content="#070708">
+  <meta name="theme-color" content="#070a16">
   <title>Wahyu Saofi — Portfolio</title>
 
   <!-- Font: Anton (judul), Plus Jakarta Sans (isi), Reenie Beanie (tulisan tangan) -->
@@ -17,6 +17,12 @@
   <!-- Foto profil: simpan PNG berlatar transparan sebagai images/foto-wahyu.png -->
 </head>
 <body>
+
+  <!-- Latar malam: aurora lembut, bulan, dan bintang berkelip (canvas diisi oleh skrip di bawah) -->
+  <div class="night-bg" aria-hidden="true">
+    <canvas class="night-stars" id="nightStars"></canvas>
+    <div class="night-moon"></div>
+  </div>
 
   <!-- Kumpulan ikon (dipakai lewat <use>), tanpa library tambahan -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -35,6 +41,11 @@
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
       <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3"/></symbol>
+      <symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.500 12.500h5M15.500 11.500h.01M18 13.500h.01"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l-3 3 3 3M14 9l3 3-3 3"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></symbol>
+      <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10 14L3 11l18-8-8 18-3-7z"/><path d="M10 14l11-11"/></symbol>
     </defs>
   </svg>
 
@@ -112,7 +123,7 @@
           </div>
 
           <div class="stats" aria-label="Statistik ringkas">
-            <div class="stat"><strong data-count="5">05</strong><span>Proyek Dikerjakan</span></div>
+            <div class="stat"><strong data-count="10">10</strong><span>Proyek Dikerjakan</span></div>
             <div class="stat stat-hot"><strong data-count="4">04</strong><span>Tahun Studi IT</span></div>
             <div class="stat"><strong data-count="7">07</strong><span>Kelompok Keahlian</span></div>
           </div>
@@ -155,9 +166,9 @@
           <div class="proj-body">
             <div>
               <h3 class="proj-title">Sistem Pemantauan Kecambah Berbasis IoT</h3>
-              <p class="proj-text">Mengembangkan sistem pengukuran pertumbuhan kecambah otomatis menggunakan ESP32-CAM dan Raspberry Pi, serta menerapkan metode Region Growing untuk pengolahan citra.</p>
+              <p class="proj-text">Mengembangkan sistem pemantauan tinggi kecambah kacang hijau secara otomatis: konfigurasi ESP32-CAM dan Raspberry Pi, pengumpulan dataset citra berkala, preprocessing Python, segmentasi dengan Region Growing, validasi terhadap ImageJ, serta integrasi MySQL, Google Drive, dan Telegram Bot untuk notifikasi.</p>
             </div>
-            <div class="proj-tags"><span>Python</span><span>ESP32-CAM</span><span>Raspberry Pi</span><span>OpenCV</span><span>Region Growing</span></div>
+            <div class="proj-tags"><span>Python</span><span>ESP32-CAM</span><span>Raspberry Pi</span><span>Region Growing</span><span>MySQL</span><span>Telegram Bot</span></div>
           </div>
         </article>
 
@@ -174,9 +185,9 @@
           <div class="proj-body">
             <div>
               <h3 class="proj-title">Insulin Care — Aplikasi Android</h3>
-              <p class="proj-text">Merancang UI/UX dan mengembangkan aplikasi Android menggunakan Expo.</p>
+              <p class="proj-text">Merancang dan mengembangkan secara mandiri aplikasi pemantauan insulin dengan Expo dan React Native, dari desain UI/UX di Figma hingga fitur jadwal insulin, status penyimpanan, dan riwayat penggunaan.</p>
             </div>
-            <div class="proj-tags"><span>Expo</span><span>Android</span><span>UI/UX</span></div>
+            <div class="proj-tags"><span>Expo</span><span>React Native</span><span>Figma</span><span>UI/UX</span></div>
           </div>
         </article>
 
@@ -192,10 +203,10 @@
           </div>
           <div class="proj-body">
             <div>
-              <h3 class="proj-title">Sistem Presensi Pengenalan Wajah</h3>
-              <p class="proj-text">Mengembangkan website presensi sebagai bagian dari proyek tim, mulai dari desain UI/UX hingga pengembangan backend dan pengelolaan basis data.</p>
+              <h3 class="proj-title">LIFACE — Presensi Pengenalan Wajah</h3>
+              <p class="proj-text">Membuat UI dan sistem presensi wajah dengan Python Flask yang berjalan pada perangkat JSON, lalu mengimplementasikannya untuk PT SaranaInsan MudaSelaras saat magang (Mar 2025 – Jan 2026).</p>
             </div>
-            <div class="proj-tags"><span>UI/UX</span><span>Frontend</span><span>Backend</span><span>Database</span></div>
+            <div class="proj-tags"><span>Python</span><span>Flask</span><span>UI/UX</span><span>Backend</span><span>Magang</span></div>
           </div>
         </article>
       </div>
@@ -208,8 +219,8 @@
               <span class="mini-num">04</span>
               <h3 class="mini-title">Rekam Medis — Laravel</h3>
             </div>
-            <p class="proj-text">Membuat desain proyek rekam medis dan mengembangkan sistem menggunakan framework Laravel.</p>
-            <div class="mini-tags"><span>PHP</span><span>Laravel</span><span>Web Development</span></div>
+            <p class="proj-text">Membuat sistem rekam medis (Medical Record System Desktop Application) dengan framework Laravel, mulai dari desain UI hingga pemrograman sistem.</p>
+            <div class="mini-tags"><span>PHP</span><span>Laravel</span><span>UI Design</span></div>
           </div>
           <div class="mini-thumb">
             <svg class="ic"><use href="#i-clipboard"/></svg>
@@ -224,12 +235,92 @@
               <span class="mini-num">05</span>
               <h3 class="mini-title">MEJO (Medical Journey)</h3>
             </div>
-            <p class="proj-text">Membuat desain situs web MEJO dan mengembangkan proyek dari tahap UI/UX hingga menjadi situs web yang berfungsi.</p>
-            <div class="mini-tags"><span>UI/UX</span><span>Web Development</span><span>Figma</span></div>
+            <p class="proj-text">Aplikasi untuk wisatawan yang ingin berwisata sekaligus berobat. Bertanggung jawab atas backend dan mengimplementasikannya ke dalam sistem.</p>
+            <div class="mini-tags"><span>Backend</span><span>Web Development</span></div>
           </div>
           <div class="mini-thumb">
             <svg class="ic"><use href="#i-stethoscope"/></svg>
             <img src="images/proyek-mejo.jpg" alt="Ilustrasi proyek MEJO Medical Journey" loading="lazy" onerror="this.style.display='none'">
+          </div>
+        </article>
+
+        <!-- Proyek 6 -->
+        <article class="mini-card">
+          <div class="mini-info">
+            <div class="mini-head">
+              <span class="mini-num">06</span>
+              <h3 class="mini-title">Sistem Web Reschedule Class</h3>
+            </div>
+            <p class="proj-text">Tugas harian saat magang di PT Kata Suhu Kita (Okt 2024 – Feb 2025). Membangun sistem web penjadwalan ulang kelas, frontend sekaligus backend.</p>
+            <div class="mini-tags"><span>Frontend</span><span>Backend</span><span>Magang</span></div>
+          </div>
+          <div class="mini-thumb">
+            <svg class="ic"><use href="#i-calendar"/></svg>
+            <img src="images/proyek-reschedule.jpg" alt="Ilustrasi proyek sistem web reschedule class" loading="lazy" onerror="this.style.display='none'">
+          </div>
+        </article>
+
+        <!-- Proyek 7 -->
+        <article class="mini-card">
+          <div class="mini-info">
+            <div class="mini-head">
+              <span class="mini-num">07</span>
+              <h3 class="mini-title">SEENT — Game Labirin</h3>
+            </div>
+            <p class="proj-text">Membuat game labirin menggunakan bahasa pemrograman C++.</p>
+            <div class="mini-tags"><span>C++</span><span>Game Development</span></div>
+          </div>
+          <div class="mini-thumb">
+            <svg class="ic"><use href="#i-gamepad"/></svg>
+            <img src="images/proyek-seent.jpg" alt="Ilustrasi proyek game labirin SEENT" loading="lazy" onerror="this.style.display='none'">
+          </div>
+        </article>
+
+        <!-- Proyek 8 -->
+        <article class="mini-card">
+          <div class="mini-info">
+            <div class="mini-head">
+              <span class="mini-num">08</span>
+              <h3 class="mini-title">Medical Record System — Java GUI</h3>
+            </div>
+            <p class="proj-text">Membuat sistem rekam medis berbasis aplikasi desktop menggunakan Java GUI.</p>
+            <div class="mini-tags"><span>Java</span><span>Java GUI</span><span>Desktop</span></div>
+          </div>
+          <div class="mini-thumb">
+            <svg class="ic"><use href="#i-code"/></svg>
+            <img src="images/proyek-rekam-medis-java.jpg" alt="Ilustrasi proyek rekam medis Java GUI" loading="lazy" onerror="this.style.display='none'">
+          </div>
+        </article>
+
+        <!-- Proyek 9 -->
+        <article class="mini-card">
+          <div class="mini-info">
+            <div class="mini-head">
+              <span class="mini-num">09</span>
+              <h3 class="mini-title">E-Library UNISA Yogyakarta</h3>
+            </div>
+            <p class="proj-text">Merancang desain sistem e-library Universitas 'Aisyiyah Yogyakarta menggunakan Figma.</p>
+            <div class="mini-tags"><span>UI/UX</span><span>Figma</span></div>
+          </div>
+          <div class="mini-thumb">
+            <svg class="ic"><use href="#i-book"/></svg>
+            <img src="images/proyek-e-library.jpg" alt="Ilustrasi desain E-Library UNISA Yogyakarta" loading="lazy" onerror="this.style.display='none'">
+          </div>
+        </article>
+
+        <!-- Proyek 10 -->
+        <article class="mini-card">
+          <div class="mini-info">
+            <div class="mini-head">
+              <span class="mini-num">10</span>
+              <h3 class="mini-title">Health Tourism Website</h3>
+            </div>
+            <p class="proj-text">Merancang desain sistem Health Tourism menggunakan Canva dan Figma.</p>
+            <div class="mini-tags"><span>UI/UX</span><span>Figma</span><span>Canva</span></div>
+          </div>
+          <div class="mini-thumb">
+            <svg class="ic"><use href="#i-plane"/></svg>
+            <img src="images/proyek-health-tourism.jpg" alt="Ilustrasi desain Health Tourism Website" loading="lazy" onerror="this.style.display='none'">
           </div>
         </article>
       </div>
@@ -265,11 +356,11 @@
 
             <div class="skill-group">
               <h4>Pemrograman</h4>
-              <div class="pills"><span>HTML</span><span>CSS</span><span>JavaScript</span><span class="hot">Python</span><span>PHP</span><span>Java</span></div>
+              <div class="pills"><span>HTML</span><span>CSS</span><span>JavaScript</span><span class="hot">Python</span><span>PHP</span><span>Java</span><span>C++</span></div>
             </div>
             <div class="skill-group">
               <h4>Web Development</h4>
-              <div class="pills"><span>Frontend dan Backend</span><span class="hot">Laravel</span></div>
+              <div class="pills"><span>Frontend dan Backend</span><span class="hot">Laravel</span><span>Flask</span></div>
             </div>
             <div class="skill-group">
               <h4>UI/UX Design</h4>
@@ -370,6 +461,7 @@
           <div class="swap-area" id="cardSwap" role="group" aria-label="Galeri proyek"></div>
           <div class="tagline">
             <div class="tagline-title">WE DESIGN DIGITAL EXPERIENCES</div>
+            <p class="tagline-sub">// WAHYU SAOFI PORTFOLIO</p>
           </div>
         </div>
       </div>
@@ -395,6 +487,94 @@
       <span id="toast-message">Alamat email telah disalin!</span>
     </div>
   </div>
+
+  <!-- Bintang berkelip + bintang jatuh sesekali (tenang, ringan, berhenti saat tab disembunyikan) -->
+  <script>
+    (function () {
+      var cv = document.getElementById("nightStars");
+      if (!cv || !cv.getContext) return;
+      var ctx = cv.getContext("2d");
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var w = 0, h = 0, dpr = 1, stars = [], shoot = null, nextShoot = 0, raf = 0, last = 0;
+      var tints = ["255,255,255", "205,220,255", "190,205,255", "255,240,220"];
+
+      function build() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth; h = window.innerHeight;
+        cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var count = Math.max(60, Math.min(190, Math.round(w * h / 7500)));
+        stars = [];
+        for (var i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * w, y: Math.random() * h,
+            r: Math.random() < 0.12 ? 1.5 + Math.random() * 0.6 : 0.5 + Math.random() * 0.9,
+            a: 0.35 + Math.random() * 0.55,
+            sp: 0.4 + Math.random() * 1.2,
+            ph: Math.random() * Math.PI * 2,
+            c: tints[(Math.random() * tints.length) | 0]
+          });
+        }
+      }
+
+      function draw(t) {
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i];
+          var tw = reduce ? 1 : 0.55 + 0.45 * Math.sin(t * 0.001 * s.sp + s.ph);
+          var al = s.a * tw;
+          ctx.fillStyle = "rgba(" + s.c + "," + al.toFixed(3) + ")";
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill();
+          if (s.r > 1.4) {
+            ctx.fillStyle = "rgba(" + s.c + "," + (al * 0.12).toFixed(3) + ")";
+            ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 3.4, 0, 6.2832); ctx.fill();
+          }
+        }
+        if (shoot) {
+          var p = (t - shoot.t0) / shoot.dur;
+          if (p >= 1) { shoot = null; }
+          else {
+            var hx = shoot.x + shoot.dx * p, hy = shoot.y + shoot.dy * p;
+            var len = 120, k = Math.hypot(shoot.dx, shoot.dy);
+            var tx = hx - shoot.dx / k * len, ty = hy - shoot.dy / k * len;
+            var g = ctx.createLinearGradient(hx, hy, tx, ty);
+            var fade = Math.sin(p * Math.PI);
+            g.addColorStop(0, "rgba(255,255,255," + (0.85 * fade).toFixed(3) + ")");
+            g.addColorStop(1, "rgba(160,185,255,0)");
+            ctx.strokeStyle = g; ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(tx, ty); ctx.stroke();
+          }
+        }
+      }
+
+      function frame(t) {
+        raf = 0;
+        if (!shoot && t > nextShoot) {
+          shoot = { x: Math.random() * w * 0.7, y: Math.random() * h * 0.35,
+                    dx: 260 + Math.random() * 160, dy: 110 + Math.random() * 90,
+                    t0: t, dur: 1100 + Math.random() * 500 };
+          nextShoot = t + 9000 + Math.random() * 9000;
+        }
+        draw(t);
+        if (!document.hidden) raf = requestAnimationFrame(frame);
+      }
+
+      build();
+      if (reduce) { draw(0); }
+      else {
+        nextShoot = performance.now() + 4000;
+        raf = requestAnimationFrame(frame);
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden && !raf) raf = requestAnimationFrame(frame);
+        });
+      }
+      var rt = 0;
+      window.addEventListener("resize", function () {
+        clearTimeout(rt);
+        rt = setTimeout(function () { build(); if (reduce) draw(0); }, 150);
+      });
+    })();
+  </script>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();

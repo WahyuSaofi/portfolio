@@ -1,11 +1,12 @@
 :root {
   color-scheme: dark;
 
-  --noir-950: #070708;
-  --noir-900: #0e0f12;
-  --noir-850: #14161b;
-  --noir-800: #1c1e26;
-  --noir-700: #282b37;
+  /* nuansa malam: biru-indigo gelap yang tenang (bukan hitam polos) */
+  --noir-950: #070a16;
+  --noir-900: #0c1121;
+  --noir-850: #111830;
+  --noir-800: #1a2240;
+  --noir-700: #272f50;
 
   --crimson: #d91b2b;
   --crimson-bright: #ff2035;
@@ -42,6 +43,8 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--noir-950);
+  background-image: linear-gradient(180deg, #050814 0%, #0a1030 45%, #0d1238 70%, #070a1c 100%);
+  background-attachment: fixed;
   color: var(--text);
   font-family: var(--body);
   line-height: 1.6;
@@ -132,7 +135,7 @@ button {
   top: 0;
   z-index: 50;
   border-bottom: 1px solid var(--line-soft);
-  background: rgb(7 7 8 / 90%);
+  background: rgb(7 10 22 / 80%);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -1775,4 +1778,133 @@ button {
 
 @media (max-width: 600px) {
   .swap-area { height: 340px; }
+}
+
+/* ==========================================================================
+   Latar malam yang bergerak pelan: aurora lembut, bulan, bintang berkelip
+   ========================================================================== */
+
+.night-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* kabut warna: cahaya indigo, teal, dan ungu yang hanyut sangat lambat */
+.night-bg::before,
+.night-bg::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  will-change: transform;
+}
+
+.night-bg::before {
+  background:
+    radial-gradient(34% 30% at 20% 24%, rgb(72 92 220 / 26%), transparent 70%),
+    radial-gradient(30% 28% at 78% 18%, rgb(120 70 200 / 20%), transparent 70%),
+    radial-gradient(36% 32% at 62% 78%, rgb(30 120 170 / 20%), transparent 72%);
+  animation: night-drift-a 48s ease-in-out infinite alternate;
+}
+
+.night-bg::after {
+  background:
+    radial-gradient(28% 26% at 82% 62%, rgb(60 70 190 / 20%), transparent 70%),
+    radial-gradient(32% 30% at 28% 82%, rgb(90 60 170 / 18%), transparent 72%),
+    radial-gradient(22% 20% at 50% 46%, rgb(40 140 160 / 12%), transparent 70%);
+  animation: night-drift-b 64s ease-in-out infinite alternate;
+}
+
+@keyframes night-drift-a {
+  0%   { transform: translate3d(-4%, -3%, 0) rotate(0deg) scale(1); }
+  100% { transform: translate3d(5%, 4%, 0) rotate(7deg) scale(1.12); }
+}
+
+@keyframes night-drift-b {
+  0%   { transform: translate3d(4%, 3%, 0) rotate(0deg) scale(1.08); }
+  100% { transform: translate3d(-5%, -4%, 0) rotate(-8deg) scale(1); }
+}
+
+.night-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* bulan dengan cahaya lembut yang bernapas pelan */
+.night-moon {
+  position: absolute;
+  top: 11%;
+  right: 9%;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 34%, #fbfcff 0%, #e6ebfa 45%, #c5cfe9 100%);
+  box-shadow:
+    0 0 28px 6px rgb(200 215 255 / 30%),
+    0 0 90px 28px rgb(140 165 255 / 16%),
+    0 0 200px 70px rgb(100 120 230 / 10%);
+  opacity: 0.85;
+  animation: moon-glow 9s ease-in-out infinite alternate;
+}
+
+.night-moon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 62% 30%, rgb(150 165 200 / 35%) 0 7px, transparent 8px),
+    radial-gradient(circle at 34% 64%, rgb(150 165 200 / 28%) 0 10px, transparent 11px),
+    radial-gradient(circle at 70% 70%, rgb(150 165 200 / 24%) 0 5px, transparent 6px);
+}
+
+@keyframes moon-glow {
+  from { box-shadow: 0 0 24px 4px rgb(200 215 255 / 24%), 0 0 80px 22px rgb(140 165 255 / 12%), 0 0 180px 60px rgb(100 120 230 / 8%); }
+  to   { box-shadow: 0 0 34px 8px rgb(200 215 255 / 38%), 0 0 110px 34px rgb(140 165 255 / 20%), 0 0 220px 80px rgb(100 120 230 / 13%); }
+}
+
+/* konten di atas latar; kartu sedikit tembus pandang supaya langit terlihat */
+.main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.project-card,
+.mini-card,
+.box,
+.showcase,
+.contact-box {
+  background-color: rgb(11 16 34 / 74%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.contact-box {
+  background-image: radial-gradient(520px 300px at 0% 0%, rgb(217 27 43 / 14%), transparent 70%);
+}
+
+.contact-right,
+.tagline {
+  background-color: rgb(7 10 22 / 70%);
+}
+
+.footer {
+  background: rgb(7 10 22 / 70%);
+}
+
+@media (max-width: 900px) {
+  .night-moon { top: 8%; right: 6%; width: 56px; height: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night-bg::before,
+  .night-bg::after,
+  .night-moon {
+    animation: none;
+  }
 }
